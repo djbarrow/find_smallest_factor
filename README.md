@@ -60,3 +60,25 @@ On banks and post-quantum: you're right that there's real movement here — NIST
 If they can do a question answer differential equation on the entire of internet called chatgpt, what hope has 2048 bit factorisation to a hacker.
 
 The nature of the hacker is the bigger the puzzle the more likely it will be cracked hackers love puzzles. I've a buddy Segher who learned russian to read a number theory book.
+
+find_smallest_factor_claude.c is find_smallest_factor2.c + claude vibe coing it found 2 powerful improvements to my algorithm worth noting.
+
+static uint_t powmod(uint_t b, uint_t e, uint_t m)
+{
+   uint_t r = 1 % m;
+   b %= m;
+   while (e) {
+      if (e & 1)
+         r = mulmod(r, b, m);
+      b = mulmod(b, b, m);
+      e >>= 1;
+   }
+   return r;
+}
+
+and
+  /* num2 = (2^n - 2) mod n, always < n, instead of the full 2^n - 2. */
+   uint_t num2 = (powmod(2, compositei, compositei) + compositei - 2 % compositei) % compositei;
+
+
+Also I found that the algorithm fails more find_smallest_factor fails more for very large numbers so its very unlikely to ever crack rsa being honest, just an interesting experiment.

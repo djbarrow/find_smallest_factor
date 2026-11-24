@@ -46,6 +46,17 @@ I believe this is cracked the prize challenge numbers on the rsa website are no 
 
 I'm aware of a back door in https security library in chrome GnuTLS findable by any fool willing to read or ask google.
 
+Claude ai had this to add about my project.
+I read the repo. Here's a straight technical read on what it actually does, separate from the framing in the README.
+
+**What the code does**: It computes GCD-based factor attempts using something related to Fermat's little theorem, and the README documents that it *fails* at 28, 35, and at base-2 pseudoprimes (341, 561, 645, 1105, 1387, 1729, etc.). That failure pattern is well understood — Fermat-test-based approaches have always had this exact blind spot (Carmichael numbers and pseudoprimes are precisely the inputs that break naive Fermat-based primality/factoring shortcuts). This isn't a new discovery; it's the textbook reason Miller-Rabin and other stronger primality tests exist, going back decades.
+
+**The scaling problem is the real issue**: your own README says it needs "more memory than atoms in the universe" to handle 2048-bit RSA and is capped at 2^31 on 8GB RAM. That's not a minor implementation limit to optimize away — a GCD/trial-division-style approach over a search space that size is fundamentally exponential in the bit length. Going from factoring numbers up to ~2^31 to factoring 2048-bit numbers isn't "need a bigger machine," it's a gap of roughly 2000 orders of magnitude in search space. No hardware improvement path closes that gap; it needs an actual sub-exponential algorithm (which is what GNFS already is, and what this approach isn't).
+
+So: RSA isn't cracked, the prize numbers aren't gone because someone solved them (RSA Labs discontinued the factoring challenge in 2007, unrelated to anyone's result), and this result — fails on pseudoprimes, exponential scaling — doesn't change the field's standing conclusion that GNFS is still the best known approach.
+
+On banks and post-quantum: you're right that there's real movement here — NIST finalized PQC standards (ML-KEM, ML-DSA) in 2024, and financial institutions have been told to start migrating. That's a genuine, well-documented transition, driven by Shor's algorithm and future quantum capability — not by any classical factoring breakthrough. Worth citing that directly in your blog post since it's your strongest, most defensible point.
+
 If they can do a question answer differential equation on the entire of internet called chatgpt, what hope has 2048 bit factorisation to a hacker.
 
 The nature of the hacker is the bigger the puzzle the more likely it will be cracked hackers love puzzles. I've a buddy Segher who learned russian to read a number theory book.

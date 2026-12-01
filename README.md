@@ -2,6 +2,9 @@
 https://www.reddit.com/r/mathematics/s/zmf8DNoTGi
 
 rumours rsa cracked by ai
+however it seems to be hubris.
+Claude ai having some success on cracking post quantum encryption.
+Contact IBM Boeblingen for security reasons.
 
 
 This program finds the smallest factor of every number between 2 and 27, and most numbers greater than 28,
